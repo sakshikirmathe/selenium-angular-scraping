@@ -71,63 +71,6 @@ driver.execute_script("arguments[0].click();", detailed_radio)
 time.sleep(2)
 
 # --------------------------------------------------
-# SELECT SPECIFIC PERIOD
-# --------------------------------------------------
-
-print("Selecting Specific Period")
-
-specific_period = wait.until(
-    EC.element_to_be_clickable(
-        (By.XPATH, "//mat-radio-button[.//span[contains(text(),'Specific Period')]]//span[@class='mat-radio-container']")
-    )
-)
-driver.execute_script("arguments[0].click();", specific_period)
-
-time.sleep(2)
-
-# --------------------------------------------------
-# ENTER FROM DATE
-# --------------------------------------------------
-
-print("Entering From Date")
-
-from_date = "02-Apr-2025"
-
-from_date_field = wait.until(
-    EC.presence_of_element_located((By.ID, "fromDate_new"))
-)
-
-driver.execute_script("""
-arguments[0].removeAttribute('readonly');
-arguments[0].value = arguments[1];
-arguments[0].dispatchEvent(new Event('input'));
-arguments[0].dispatchEvent(new Event('change'));
-""", from_date_field, from_date)
-
-time.sleep(2)
-
-# --------------------------------------------------
-# ENTER TO DATE
-# --------------------------------------------------
-
-print("Entering To Date")
-
-to_date = datetime.today().strftime("%d-%b-%Y")
-
-to_date_field = wait.until(
-    EC.presence_of_element_located((By.ID, "to-date-input"))
-)
-
-driver.execute_script("""
-arguments[0].removeAttribute('readonly');
-arguments[0].value = arguments[1];
-arguments[0].dispatchEvent(new Event('input'));
-arguments[0].dispatchEvent(new Event('change'));
-""", to_date_field, to_date)
-
-time.sleep(2)
-
-# --------------------------------------------------
 # SELECT FOLIO OPTION (ULTRA SAFE)
 # --------------------------------------------------
 
